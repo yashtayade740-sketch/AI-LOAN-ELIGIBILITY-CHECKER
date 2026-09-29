@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinSight AI – Loan Eligibility, Credit Score & EMI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#080d1a;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#e8edf7;--mut:#9aa7c2;--acc:#3ee0c0;--acc2:#ffb454;--bad:#ff6b7a;--ok:#3ee0c0;--mid:#ffb454;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Sora,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.b1{width:420px;height:420px;background:#1d6fff;top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:#12c2a4;bottom:-120px;right:-80px}
+.b3{width:260px;height:260px;background:#ff9a3c;top:45%;left:55%;opacity:.22}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 20px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+nav button{flex:none;background:var(--glass);border:1px solid var(--line);color:var(--mut);padding:10px 16px;border-radius:999px;font:inherit;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}
+nav button.on{color:#04231d;background:var(--acc);border-color:var(--acc);font-weight:600}
+nav button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--tx);padding:11px 12px;border-radius:12px;font:inherit}
+input.err{border-color:var(--bad)}
+.em{color:var(--bad);font-size:12px;min-height:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{margin-top:16px;background:linear-gradient(135deg,var(--acc),#4aa8ff);color:#04231d;border:0;padding:12px 20px;border-radius:12px;font:600 15px Sora,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:var(--glass);color:var(--tx);border:1px solid var(--line)}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.ok{background:rgba(62,224,192,.18);color:var(--ok)}.mid{background:rgba(255,180,84,.18);color:var(--mid)}.bad{background:rgba(255,107,122,.18);color:var(--bad)}
+ul.r{padding-left:18px;color:var(--mut);margin:10px 0 0}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .6s}
+.muted{color:var(--mut)}
+.tips{white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.scroll{overflow-x:auto}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+<h1>FinSight AI</h1>
+<p class="sub">Check loan eligibility, estimate your credit score, plan your EMI and get AI money tips.</p>
+<nav id="nav"></nav>
+
+<section class="pane on" id="p-loan"><div class="grid">
+<div class="card"><h3 style="margin:0">Your details</h3>
+<div class="row"><div><label>Age</label><input id="age" type="number" placeholder="30"><div class="em"></div></div>
+<div><label>Monthly income (₹)</label><input id="inc" type="number" placeholder="60000"><div class="em"></div></div></div>
+<div class="row"><div><label>Credit score (300–900)</label><input id="cs" type="number" placeholder="740"><div class="em"></div></div>
+<div><label>Existing EMIs / month (₹)</label><input id="ex" type="number" placeholder="0" value="0"><div class="em"></div></div></div>
+<label>Employment</label><select id="emp"><option value="salaried">Salaried</option><option value="self">Self-employed</option><option value="business">Business owner</option><option value="unemployed">Unemployed</option></select>
+<div class="row"><div><label>Loan amount (₹)</label><input id="amt" type="number" placeholder="800000"><div class="em"></div></div>
+<div><label>Tenure (years)</label><input id="ten" type="number" placeholder="5" value="5"><div class="em"></div></div></div>
+<label>Interest rate (% p.a.)</label><input id="rate" type="number" step="0.1" value="10.5"><div class="em"></div>
+<button class="btn" id="chk">Check eligibility</button></div>
+<div class="card" id="loanOut"><p class="muted">Fill in your details to see your result. Your data stays in this browser.</p></div>
+</div></section>
+
+<section class="pane" id="p-cs"><div class="grid">
+<div class="card"><h3 style="margin:0">Credit habits</h3>
+<label>On-time payments (%)</label><input id="c1" type="number" placeholder="95"><div class="em"></div>
+<label>Credit card utilisation (%)</label><input id="c2" type="number" placeholder="30"><div class="em"></div>
+<label>Credit history length (years)</label><input id="c3" type="number" placeholder="4"><div class="em"></div>
+<label>Loan/card enquiries in last 6 months</label><input id="c4" type="number" placeholder="1"><div class="em"></div>
+<label>Types of credit you hold</label><select id="c5"><option value="1">Only one type</option><option value="2" selected>Two types</option><option value="3">Three or more</option></select>
+<button class="btn" id="csb">Analyse score</button></div>
+<div class="card" id="csOut"><p class="muted">This is an estimate, not an official bureau score.</p></div>
+</div></section>
+
+<section class="pane" id="p-emi"><div class="grid">
+<div class="card"><h3 style="margin:0">EMI calculator</h3>
+<label>Loan amount: <b id="lA"></b></label><input id="eA" type="range" min="50000" max="10000000" step="50000" value="1000000">
+<label>Interest rate: <b id="lR"></b></label><input id="eR" type="range" min="5" max="24" step="0.1" value="10">
+<label>Tenure: <b id="lT"></b></label><input id="eT" type="range" min="1" max="30" step="1" value="5"></div>
+<div class="card" id="emiOut"></div></div></section>
+
+<section class="pane" id="p-ai"><div class="card">
+<h3 style="margin:0">AI financial tips</h3>
+<p class="muted">Uses the latest eligibility and credit score you entered. Add a question if you like.</p>
+<label>Your question (optional)</label><input id="q" placeholder="How can I reduce my EMI burden?">
+<button class="btn" id="aiB">Get AI tips</button>
+<div class="tips" id="aiOut" style="margin-top:16px"></div></div></section>
+
+<section class="pane" id="p-rec"><div class="card">
+<h3 style="margin:0">Saved records</h3>
+<div class="scroll" id="recOut"></div>
+<button class="btn ghost" id="clr">Clear records</button></div></section>
+</main>
+<script>
+const $=s=>document.getElementById(s),inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+// Set to your Google Apps Script web-app URL to also store records in Google Sheets (works once deployed on Netlify/Vercel).
+const SHEETS_URL="";
+const tabs=[["loan","Loan eligibility"],["cs","Credit score"],["emi","EMI calculator"],["ai","AI tips"],["rec","Saved records"]];
+tabs.forEach(([id,t],i)=>{const b=document.createElement("button");b.textContent=t;if(!i)b.className="on";b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));$("p-"+id).classList.add("on");if(id=="rec")drawRec()};$("nav").appendChild(b)});
+const ctx={};
+const emi=(P,r,n)=>{r/=1200;n*=12;return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n};
+const maxLoan=(E,r,n)=>{r/=1200;n*=12;return r?E*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)):E*n};
+function check(rules){let ok=true;rules.forEach(([id,min,max,name])=>{const el=$(id),v=el.value.trim(),m=el.parentElement.querySelector(".em"),n=Number(v);let msg="";if(v===""||isNaN(n))msg="Enter "+name;else if(n<min||n>max)msg=name+" must be between "+min+" and "+max;el.classList.toggle("err",!!msg);if(m)m.textContent=msg;if(msg)ok=false});return ok}
+function save(type,data){const a=JSON.parse(localStorage.getItem("fs_rec")||"[]");a.unshift({type,time:new Date().toLocaleString(),...data});try{localStorage.setItem("fs_rec",JSON.stringify(a.slice(0,30)))}catch(e){}
+if(SHEETS_URL)fetch(SHEETS_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({type,...data})}).catch(()=>{})}
+function drawRec(){let a=[];try{a=JSON.parse(localStorage.getItem("fs_rec")||"[]")}catch(e){}
+$("recOut").innerHTML=a.length?"<table><tr><th>When</th><th>Module</th><th>Summary</th></tr>"+a.map(r=>`<tr><td>${r.time}</td><td>${r.type}</td><td>${r.summary}</td></tr>`).join("")+"</table>":'<p class="muted">Nothing saved yet. Results are saved when you run a check.</p>'}
+$("clr").onclick=()=>{try{localStorage.removeItem("fs_rec")}catch(e){}drawRec()};
+
+$("chk").onclick=()=>{
+ if(!check([["age",18,75,"age"],["inc",0,10000000,"monthly income"],["cs",300,900,"credit score"],["ex",0,10000000,"existing EMIs"],["amt",10000,100000000,"loan amount"],["ten",1,30,"tenure"],["rate",1,36,"interest rate"]]))return;
+ const g=id=>Number($(id).value),age=g("age"),inc=g("inc"),cs=g("cs"),ex=g("ex"),amt=g("amt"),ten=g("ten"),rate=g("rate"),emp=$("emp").value;
+ const foir=cs>=750?.55:cs>=700?.5:cs>=650?.4:.3,room=Math.max(0,inc*foir-ex),max=maxLoan(room,rate,ten),e=emi(amt,rate,ten),ratio=(e+ex)/inc;
+ const why=[];let sc=0;
+ if(cs>=750){sc+=40;why.push("Strong credit score.")}else if(cs>=700){sc+=30;why.push("Good credit score.")}else if(cs>=650){sc+=18;why.push("Average credit score; lenders may charge a higher rate.")}else why.push("Credit score is below 650, which most lenders reject.");
+ if(ratio<=.4){sc+=30;why.push("Total EMIs would use "+Math.round(ratio*100)+"% of income, which is comfortable.")}else if(ratio<=.55){sc+=15;why.push("Total EMIs would use "+Math.round(ratio*100)+"% of income, which is tight.")}else why.push("Total EMIs would use "+Math.round(ratio*100)+"% of income, above the usual 50–55% limit.");
+ if(emp=="salaried")sc+=20;else if(emp=="unemployed")why.push("No regular income source."),sc-=30;else{sc+=12;why.push("Self-employed applicants usually need 2–3 years of ITR.")}
+ const lim=emp=="salaried"?60:65;if(age<21||age+ten>lim+5){why.push("Age plus tenure goes beyond lender limits.")}else sc+=10;
+ if(inc<15000){sc-=15;why.push("Income is below the common ₹15,000 minimum.")}
+ const v=sc>=75&&amt<=max?["Likely eligible","ok","Low"]:sc>=45?["Conditionally eligible","mid","Medium"]:["Unlikely to be approved","bad","High"];
+ if(amt>max)why.push("You asked for more than your estimated limit of "+inr(max)+". Try a longer tenure or smaller amount.");
+ Object.assign(ctx,{age,inc,cs,ex,amt,ten,rate,emp,verdict:v[0],risk:v[2],ratio:Math.round(ratio*100),max:Math.round(max)});
+ $("loanOut").innerHTML=`<span class="tag ${v[1]}">${v[0]}</span><div class="big" style="margin-top:10px">${inr(max)}</div><div class="muted">Estimated maximum loan</div>
+ <div class="stat"><span>EMI for ${inr(amt)}</span><b>${inr(e)}</b></div><div class="stat"><span>Risk level</span><b>${v[2]}</b></div>
+ <div class="stat"><span>EMI-to-income</span><b>${Math.round(ratio*100)}%</b></div><div class="bar"><i style="width:${Math.min(100,ratio*100)}%;background:${ratio>.55?"var(--bad)":ratio>.4?"var(--mid)":"var(--acc)"}"></i></div>
+ <ul class="r">${why.map(w=>"<li>"+w+"</li>").join("")}</ul>`;
+ save("Loan",{summary:`${v[0]}, ask ${inr(amt)}, limit ${inr(max)}`})};
+
+$("csb").onclick=()=>{
+ if(!check([["c1",0,100,"on-time %"],["c2",0,100,"utilisation %"],["c3",0,50,"history years"],["c4",0,30,"enquiries"]]))return;
+ const p=Number($("c1").value)/100,u=Number($("c2").value),a=Math.min(Number($("c3").value)/10,1),q=Number($("c4").value),m=Number($("c5").value);
+ const uf=u<=30?1:Math.max(0,1-(u-30)/70),qf=Math.max(0,1-q/8),mf=(m-1)/2*.5+.5;
+ const pw=Math.pow(p,3);
+ const parts=[["Payment history",pw,35],["Credit utilisation",uf,30],["History length",a,15],["Recent enquiries",qf,10],["Credit mix",mf,10]];
+ const score=Math.round(300+600*parts.reduce((s,x)=>s+x[1]*x[2]/100,0)),band=score>=750?["Excellent","ok"]:score>=700?["Good","ok"]:score>=650?["Fair","mid"]:["Needs work","bad"];
+ const tips=[];if(p<.98)tips.push("Pay every EMI and card bill on time; this is the biggest factor.");if(u>30)tips.push("Bring card utilisation under 30% of your limit.");if(q>2)tips.push("Avoid new applications for 6 months.");if(a<.5)tips.push("Keep old accounts open to lengthen your history.");if(!tips.length)tips.push("Your habits look healthy. Keep them steady.");
+ ctx.score=score;ctx.band=band[0];
+ const C=2*Math.PI*54,off=C*(1-(score-300)/600);
+ $("csOut").innerHTML=`<div style="text-align:center"><svg width="150" height="150" viewBox="0 0 130 130"><circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 65 65)"/><text x="65" y="72" text-anchor="middle" fill="currentColor" font-size="28" font-weight="700" font-family="Sora,sans-serif">${score}</text></svg><br><span class="tag ${band[1]}">${band[0]}</span></div>
+ ${parts.map(x=>`<div style="margin-top:10px;font-size:13px">${x[0]}<div class="bar"><i style="width:${Math.round(x[1]*100)}%"></i></div></div>`).join("")}<ul class="r">${tips.map(t=>"<li>"+t+"</li>").join("")}</ul>`;
+ save("Credit score",{summary:`Estimated ${score} (${band[0]})`})};
+
+function drawEmi(){const P=+$("eA").value,r=+$("eR").value,n=+$("eT").value,e=emi(P,r,n),tot=e*n*12,int=tot-P,pp=P/tot*100;
+ $("lA").textContent=inr(P);$("lR").textContent=r+"%";$("lT").textContent=n+" yr";
+ $("emiOut").innerHTML=`<div class="muted">Monthly EMI</div><div class="big">${inr(e)}</div>
+ <div style="display:flex;gap:18px;align-items:center;margin:14px 0"><svg width="110" height="110" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--acc2)" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--acc)" stroke-width="6" stroke-dasharray="${pp} ${100-pp}" transform="rotate(-90 21 21)"/></svg>
+ <div style="font-size:13px"><div style="color:var(--acc)">■ Principal ${inr(P)}</div><div style="color:var(--acc2)">■ Interest ${inr(int)}</div></div></div>
+ <div class="stat"><span>Total payable</span><b>${inr(tot)}</b></div><div class="stat"><span>Interest share</span><b>${Math.round(100-pp)}%</b></div>`}
+["eA","eR","eT"].forEach(i=>$(i).oninput=drawEmi);drawEmi();
+
+function fallback(){const t=[];
+ if(ctx.cs&&ctx.cs<700)t.push("Raise your score above 700 before applying; pay dues on time and cut card use.");
+ if(ctx.ratio>40)t.push(`EMIs would take ${ctx.ratio}% of income. A longer tenure or smaller loan brings it under 40%.`);
+ if(ctx.score&&ctx.score<700)t.push("Your estimated credit score is "+ctx.score+". Focus on utilisation under 30%.");
+ t.push("Build an emergency fund of 6 months of expenses before taking new debt.","Compare rates from at least three lenders; even 0.5% saves lakhs on long loans.","Prepay part of the principal each year to cut total interest.");
+ return t.map(x=>"• "+x).join("\n")}
+$("aiB").onclick=async()=>{const out=$("aiOut");out.textContent="Thinking…";
+ const prompt=`You are a careful Indian personal-finance assistant. User data: ${JSON.stringify(ctx)}. Question: ${$("q").value||"Give me tips to improve my loan chances and manage EMIs."} Reply with 4-6 short, practical bullet tips in plain language. No guarantees; end with one line that this is general guidance, not financial advice.`;
+ try{const s=window.claude&&await claude.use("sample");if(!s)throw 0;const r=await s(prompt,{cache:false,onText:x=>out.textContent=x.text});out.textContent=r.text}
+ catch(e){out.textContent=fallback()+"\n\n(Built-in tips shown. Connect the Claude API on your deployed site for personalised advice.)"}
+ save("AI tips",{summary:"Requested tips"})};
+</script></body></html>
