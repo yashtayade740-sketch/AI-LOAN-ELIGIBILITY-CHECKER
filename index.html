@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FinSight AI – Loan Eligibility, Credit Score &amp; EMI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+
+  <main>
+    <h1>FinSight AI</h1>
+    <p class="sub">Check loan eligibility, estimate your credit score, plan your EMI, and get AI money tips.</p>
+
+    <nav id="nav" aria-label="Primary modules"></nav>
+
+    <section class="pane on" id="p-loan" aria-labelledby="tab-loan">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">Your details</h2>
+          <div class="row">
+            <div>
+              <label for="age">Age</label>
+              <input id="age" type="number" placeholder="30">
+              <div class="em" role="alert"></div>
+            </div>
+            <div>
+              <label for="inc">Monthly income (₹)</label>
+              <input id="inc" type="number" placeholder="60000">
+              <div class="em" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="cs">Credit score (300–900)</label>
+              <input id="cs" type="number" placeholder="740">
+              <div class="em" role="alert"></div>
+            </div>
+            <div>
+              <label for="ex">Existing EMIs / month (₹)</label>
+              <input id="ex" type="number" placeholder="0" value="0">
+              <div class="em" role="alert"></div>
+            </div>
+          </div>
+
+          <label for="emp">Employment</label>
+          <select id="emp">
+            <option value="salaried">Salaried</option>
+            <option value="self">Self-employed</option>
+            <option value="business">Business owner</option>
+            <option value="unemployed">Unemployed</option>
+          </select>
+
+          <div class="row">
+            <div>
+              <label for="amt">Loan amount (₹)</label>
+              <input id="amt" type="number" placeholder="800000">
+              <div class="em" role="alert"></div>
+            </div>
+            <div>
+              <label for="ten">Tenure (years)</label>
+              <input id="ten" type="number" placeholder="5" value="5">
+              <div class="em" role="alert"></div>
+            </div>
+          </div>
+
+          <label for="rate">Interest rate (% p.a.)</label>
+          <input id="rate" type="number" step="0.1" value="10.5">
+          <div class="em" role="alert"></div>
+
+          <button class="btn" id="chk" type="button">Check eligibility</button>
+        </div>
+
+        <div class="card" id="loanOut">
+          <p class="muted">Fill in your details to see your result. Your data stays in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="p-cs" aria-labelledby="tab-cs">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">Credit habits</h2>
+          <label for="c1">On-time payments (%)</label>
+          <input id="c1" type="number" placeholder="95">
+          <div class="em" role="alert"></div>
+
+          <label for="c2">Credit card utilisation (%)</label>
+          <input id="c2" type="number" placeholder="30">
+          <div class="em" role="alert"></div>
+
+          <label for="c3">Credit history length (years)</label>
+          <input id="c3" type="number" placeholder="4">
+          <div class="em" role="alert"></div>
+
+          <label for="c4">Loan/card enquiries in last 6 months</label>
+          <input id="c4" type="number" placeholder="1">
+          <div class="em" role="alert"></div>
+
+          <label for="c5">Types of credit you hold</label>
+          <select id="c5">
+            <option value="1">Only one type</option>
+            <option value="2" selected>Two types</option>
+            <option value="3">Three or more</option>
+          </select>
+
+          <button class="btn" id="csb" type="button">Analyse score</button>
+        </div>
+
+        <div class="card" id="csOut">
+          <p class="muted">This is an estimate, not an official bureau score.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="p-emi" aria-labelledby="tab-emi">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">EMI calculator</h2>
+          <label for="eA">Loan amount: <b id="lA"></b></label>
+          <input id="eA" type="range" min="50000" max="10000000" step="50000" value="1000000">
+
+          <label for="eR">Interest rate: <b id="lR"></b></label>
+          <input id="eR" type="range" min="5" max="24" step="0.1" value="10">
+
+          <label for="eT">Tenure: <b id="lT"></b></label>
+          <input id="eT" type="range" min="1" max="30" step="1" value="5">
+        </div>
+
+        <div class="card" id="emiOut"></div>
+      </div>
+    </section>
+
+    <section class="pane" id="p-ai" aria-labelledby="tab-ai">
+      <div class="card">
+        <h2 class="card-title">AI financial tips</h2>
+        <p class="muted">Uses the latest eligibility and credit score you entered. Add a question if you like.</p>
+        <label for="q">Your question (optional)</label>
+        <input id="q" placeholder="How can I reduce my EMI burden?">
+        <button class="btn" id="aiB" type="button">Get AI tips</button>
+        <div class="tips" id="aiOut"></div>
+      </div>
+    </section>
+
+    <section class="pane" id="p-rec" aria-labelledby="tab-rec">
+      <div class="card">
+        <h2 class="card-title">Saved records</h2>
+        <div class="scroll" id="recOut"></div>
+        <button class="btn ghost" id="clr" type="button">Clear records</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
